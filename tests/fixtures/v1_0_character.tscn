@@ -1,0 +1,212 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/test/src/nodes/head_rig_2d.gd" id="1_hnyy3"]
+[ext_resource type="Script" path="res://addons/test/src/components/head_part.gd" id="2_eb1k4"]
+[ext_resource type="Script" path="res://addons/test/src/resources/head_perspective_math.gd" id="3_bq5u1"]
+
+[sub_resource type="Resource" id="Resource_hlgee"]
+script = ExtResource("3_bq5u1")
+position = Vector2(0, 7)
+
+[sub_resource type="Resource" id="Resource_qk7pr"]
+script = ExtResource("3_bq5u1")
+position = Vector2(-10, 0)
+
+[sub_resource type="Resource" id="Resource_g0vvn"]
+script = ExtResource("3_bq5u1")
+position = Vector2(10, 0)
+
+[sub_resource type="Resource" id="Resource_erm3t"]
+script = ExtResource("3_bq5u1")
+position = Vector2(0, -7)
+
+[sub_resource type="Resource" id="Resource_excs2"]
+script = ExtResource("2_eb1k4")
+id = &"head"
+node_path = NodePath("Head")
+offset_left = SubResource("Resource_qk7pr")
+offset_right = SubResource("Resource_g0vvn")
+offset_up = SubResource("Resource_erm3t")
+offset_down = SubResource("Resource_hlgee")
+
+[sub_resource type="Resource" id="Resource_6x45q"]
+script = ExtResource("3_bq5u1")
+position = Vector2(0, 19)
+
+[sub_resource type="Resource" id="Resource_22r10"]
+script = ExtResource("3_bq5u1")
+position = Vector2(-30, 0)
+
+[sub_resource type="Resource" id="Resource_40dja"]
+script = ExtResource("3_bq5u1")
+position = Vector2(30, 0)
+
+[sub_resource type="Resource" id="Resource_jybly"]
+script = ExtResource("3_bq5u1")
+position = Vector2(0, -19)
+
+[sub_resource type="Resource" id="Resource_ll60l"]
+script = ExtResource("2_eb1k4")
+id = &"left_eye"
+node_path = NodePath("Eyes/LeftEye")
+offset_left = SubResource("Resource_22r10")
+offset_right = SubResource("Resource_40dja")
+offset_up = SubResource("Resource_jybly")
+offset_down = SubResource("Resource_6x45q")
+
+[sub_resource type="Resource" id="Resource_axak7"]
+script = ExtResource("3_bq5u1")
+position = Vector2(0, 19)
+
+[sub_resource type="Resource" id="Resource_yirs5"]
+script = ExtResource("3_bq5u1")
+position = Vector2(-30, 0)
+
+[sub_resource type="Resource" id="Resource_jyphb"]
+script = ExtResource("3_bq5u1")
+position = Vector2(30, 0)
+
+[sub_resource type="Resource" id="Resource_rki7l"]
+script = ExtResource("3_bq5u1")
+position = Vector2(0, -19)
+
+[sub_resource type="Resource" id="Resource_nkjfv"]
+script = ExtResource("2_eb1k4")
+id = &"right_eye"
+node_path = NodePath("Eyes/RightEye")
+offset_left = SubResource("Resource_yirs5")
+offset_right = SubResource("Resource_jyphb")
+offset_up = SubResource("Resource_rki7l")
+offset_down = SubResource("Resource_axak7")
+
+[sub_resource type="Resource" id="Resource_e3of8"]
+script = ExtResource("3_bq5u1")
+position = Vector2(0, 20)
+
+[sub_resource type="Resource" id="Resource_wvh1d"]
+script = ExtResource("3_bq5u1")
+position = Vector2(-31, 0)
+
+[sub_resource type="Resource" id="Resource_6wreo"]
+script = ExtResource("3_bq5u1")
+position = Vector2(31, 0)
+
+[sub_resource type="Resource" id="Resource_rtd4p"]
+script = ExtResource("3_bq5u1")
+position = Vector2(0, -20)
+
+[sub_resource type="Resource" id="Resource_811bk"]
+script = ExtResource("2_eb1k4")
+id = &"left_eyebrow"
+node_path = NodePath("Eyebrows/LeftEyebrow")
+offset_left = SubResource("Resource_wvh1d")
+offset_right = SubResource("Resource_6wreo")
+offset_up = SubResource("Resource_rtd4p")
+offset_down = SubResource("Resource_e3of8")
+
+[sub_resource type="Resource" id="Resource_s6raq"]
+script = ExtResource("3_bq5u1")
+position = Vector2(0, 20)
+
+[sub_resource type="Resource" id="Resource_hx3e2"]
+script = ExtResource("3_bq5u1")
+position = Vector2(-31, 0)
+
+[sub_resource type="Resource" id="Resource_r2m6m"]
+script = ExtResource("3_bq5u1")
+position = Vector2(31, 0)
+
+[sub_resource type="Resource" id="Resource_yp8xt"]
+script = ExtResource("3_bq5u1")
+position = Vector2(0, -20)
+
+[sub_resource type="Resource" id="Resource_oib04"]
+script = ExtResource("2_eb1k4")
+id = &"right_eyebrow"
+node_path = NodePath("Eyebrows/RightEyebrow")
+offset_left = SubResource("Resource_hx3e2")
+offset_right = SubResource("Resource_r2m6m")
+offset_up = SubResource("Resource_yp8xt")
+offset_down = SubResource("Resource_s6raq")
+
+[sub_resource type="Resource" id="Resource_va1nm"]
+script = ExtResource("3_bq5u1")
+position = Vector2(0, 26)
+
+[sub_resource type="Resource" id="Resource_lh4om"]
+script = ExtResource("3_bq5u1")
+position = Vector2(-46, 0)
+
+[sub_resource type="Resource" id="Resource_8tol4"]
+script = ExtResource("3_bq5u1")
+position = Vector2(61, 0)
+
+[sub_resource type="Resource" id="Resource_idcmb"]
+script = ExtResource("3_bq5u1")
+position = Vector2(0, -26)
+
+[sub_resource type="Resource" id="Resource_14fmp"]
+script = ExtResource("2_eb1k4")
+id = &"nose"
+node_path = NodePath("Nose")
+offset_left = SubResource("Resource_lh4om")
+offset_right = SubResource("Resource_8tol4")
+offset_up = SubResource("Resource_idcmb")
+offset_down = SubResource("Resource_va1nm")
+
+[sub_resource type="Resource" id="Resource_6x8x1"]
+script = ExtResource("3_bq5u1")
+position = Vector2(0, 19)
+
+[sub_resource type="Resource" id="Resource_x2syy"]
+script = ExtResource("3_bq5u1")
+position = Vector2(-33, 0)
+
+[sub_resource type="Resource" id="Resource_lhw4c"]
+script = ExtResource("3_bq5u1")
+position = Vector2(33, 0)
+
+[sub_resource type="Resource" id="Resource_8tb05"]
+script = ExtResource("3_bq5u1")
+position = Vector2(0, -19)
+
+[sub_resource type="Resource" id="Resource_se7jx"]
+script = ExtResource("2_eb1k4")
+id = &"mouth"
+node_path = NodePath("Mouth")
+offset_left = SubResource("Resource_x2syy")
+offset_right = SubResource("Resource_lhw4c")
+offset_up = SubResource("Resource_8tb05")
+offset_down = SubResource("Resource_6x8x1")
+
+[node name="Rig" type="Node2D" unique_id=1215096327]
+script = ExtResource("1_hnyy3")
+parts = Array[ExtResource("2_eb1k4")]([SubResource("Resource_excs2"), SubResource("Resource_ll60l"), SubResource("Resource_nkjfv"), SubResource("Resource_811bk"), SubResource("Resource_oib04"), SubResource("Resource_14fmp"), SubResource("Resource_se7jx")])
+perspective_x = 0.3
+adjustment_nose_height = 5.0
+
+[node name="Head" type="Node2D" parent="." unique_id=255535899]
+
+[node name="Visual" type="Sprite2D" parent="Head" unique_id=531320332]
+
+[node name="Eyes" type="Node2D" parent="." unique_id=1957290195]
+
+[node name="LeftEye" type="Node2D" parent="." unique_id=945416519]
+
+[node name="RightEye" type="Node2D" parent="." unique_id=950335609]
+
+[node name="Eyebrows" type="Node2D" parent="." unique_id=507802339]
+
+[node name="LeftEyebrow" type="Node2D" parent="." unique_id=1743147944]
+
+[node name="RightEyebrow" type="Node2D" parent="." unique_id=1951906011]
+
+[node name="Nose" type="Node2D" parent="." unique_id=118429248]
+position = Vector2(0, 22)
+
+[node name="Visual" type="Sprite2D" parent="Nose" unique_id=1786935982]
+
+[node name="Mouth" type="Node2D" parent="." unique_id=1406468916]
+position = Vector2(0, 82)
+
+[node name="Visual" type="Sprite2D" parent="Mouth" unique_id=164892964]

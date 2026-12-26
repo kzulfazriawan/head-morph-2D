@@ -1,0 +1,23 @@
+# Godot cache (appears if this folder is opened as a project)
+.godot/
+*.translation
+
+# Test and tool output
+__pycache__/
+*.pyc
+*.log
+*.tmp
+editor_inspector*.png
+
+# Release archives
+*.zip
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+*~
+*.swp
+.vscode/
+.idea/
+
+# Keep *.uid and *.import under version control: Godot needs them.

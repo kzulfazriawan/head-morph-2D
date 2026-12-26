@@ -1,0 +1,67 @@
+DEVELOPMENT LOG - 1.1.0 - 2026-12-26
+Environment: Godot 4.8.stable.official.6b1d9928d, Linux x86_64, Xvfb + Mesa llvmpipe.
+
+FILES INSPECTED (all of the original project)
+plugin.cfg, plugin.gd, src/components/{head_part,head_rig_scaffolder}.gd,
+src/editors/{head_rig_inspector,xy_pad}.gd, src/nodes/{head_perspective_controller,head_rig_2d}.gd,
+src/resources/head_perspective_math.gd and their .uid files.
+
+ROOT CAUSES (reproduced on the original code)
+1. head_rig_scaffolder.gd: `parent = child` was inside the leaf-only block, so LeftEye, RightEye
+   and both eyebrows were created under the rig while parts pointed at Eyes/... and Eyebrows/...
+   Perspective never moved them.
+2. head_rig_2d.gd: nothing restored rest transforms before saving (reset() said it did). Real
+   editor, X=1, nose x after each save+reopen: 92, 138, 184 (should be 46).
+3. head_rig_inspector.gd: one method bound six times to one signal. Godot compares the base
+   method, so later connects fail with "already connected". Seen in a real editor.
+4. XYPads existed but was never added to the inspector; _reset_layout() had no button.
+5. Found by reading: "Create hierarchy" replaced rig.parts, losing tuned poses.
+The perspective formulas in HeadPerspectiveController.eval() were correct and are unchanged.
+
+FILES MODIFIED
+plugin.cfg (version), head_rig_2d.gd, head_perspective_controller.gd, head_rig_scaffolder.gd,
+head_rig_inspector.gd.
+UNCHANGED
+plugin.gd, head_part.gd, head_perspective_math.gd, xy_pad.gd.
+NEW
+src/components/head_nose_view.gd, head_nose_config.gd, src/nodes/head_nose_switcher.gd (+ .uid),
+README.md, CHANGELOG.md, log.txt, docs/, tests/.
+REMOVED OR DEPRECATED
+Nothing.
+
+DECISIONS
+- "Face Builder" taken to be the HeadRig2D inspector panel; the project has nothing else by that name.
+- Nose switching driven by the smoothed perspective_x. There is no head tilt/turn property besides
+  it; Node2D rotation is in-plane roll and does not reveal a side of the nose.
+- "Turns left" and "three-quarter left" are one state: there is no profile view.
+- Left/right are screen directions, matching the scaffold poses.
+- Thresholds 0.5 enter / 0.4 exit, on the rig so orientation works without nose setup.
+- Nose config optional; null leaves 1.0 behaviour. Stored on the rig so the scaffolder cannot wipe it.
+- Smoothing snaps when within 0.0005; threshold compare has 0.0001 tolerance, otherwise a target
+  equal to a 32-bit-rounded threshold might never trigger.
+- _ready() starts at the saved perspective (behaviour change: no ease-in on load).
+- Enum named FaceOrientation because Orientation is a built-in Godot enum.
+
+TESTING (all executed)
+- tests/test_rig.gd headless: 176 passed, 0 failed. One push_warning is expected (missing-node test).
+- tests/editor/editor_test.gd in a real editor: 41 passed, 0 failed.
+- tests/editor/reopen_check.gd in a new process: passed.
+- tests/check_docs.py: 0 problems.
+- Runtime render of left/front/right inspected by eye: docs/images/nose-switching.png.
+- One editor screenshot inspected by eye (panel layout, default theme).
+Problems the tests found during development and fixed: enum name clash, reparent owner warnings,
+Object == NodePath error in the nose panel, panel not refreshing after a new action.
+
+NOT TESTED
+- Real mouse hardware, drag-and-drop from the FileSystem dock, other themes/scales.
+- Windows, macOS, exported builds, Godot versions other than 4.8.
+- Your own character art and scenes (none were supplied). The 1.0 fixture was generated here
+  with the original code.
+- AnimationPlayer-driven perspective.
+
+REMAINING ISSUES
+- Poses already baked into 1.0 scenes need manual repositioning.
+- "Create hierarchy" is not undoable.
+- No polygon vertex deformation, no profile view, default poses translate only.
+- Engine message `p_element->data != this` appears when a script calls save_scene(), also with a
+  plain Node2D and no plugin under test.
