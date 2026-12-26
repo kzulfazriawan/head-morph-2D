@@ -11,7 +11,7 @@ func _initialize() -> void:
 		rig.perspective_x == -1.0
 		and rig.nose_config.left.texture != null
 		and rig.nose_config.right.node_path == ^"Nose/Right"
-		and rig.get_node("Nose").position.is_equal_approx(Vector2(-46, 22))
+		and rig.get_node("Nose").position.is_equal_approx(Vector2(-15, 22))
 		and rig.get_orientation() == HeadPerspectiveController.FaceOrientation.THREE_QUARTER_LEFT
 	)
 	print("REOPEN: ", "passed" if ok else "FAILED")

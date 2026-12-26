@@ -11,6 +11,8 @@ const LAYOUT_SLIDERS: Array = [
 	['adjustment_eye_height'  , 'Eyes Y', -150.0, 150.0, 1.0],
 	['adjustment_brow_spacing', 'Brows X (spacing)', -150.0, 150.0, 1.0],
 	['adjustment_brow_height' , 'Brows Y', -150.0, 150.0, 1.0],
+	['adjustment_ear_spacing' , 'Ears X (spacing)', -150.0, 150.0, 1.0],
+	['adjustment_ear_height'  , 'Ears Y', -150.0, 150.0, 1.0],
 	['adjustment_nose_height' , 'Nose Y', -150.0, 150.0, 1.0],
 	['adjustment_mouth_height', 'Mouth Y', -150.0, 150.0, 1.0],
 ]

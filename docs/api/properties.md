@@ -6,6 +6,8 @@
 |---|---|---|
 | [adjustment_brow_height](classes/HeadRig2D.md#adjustment_brow_height) | [HeadRig2D](classes/HeadRig2D.md) | Moves the eyebrows vertically; positive is down. |
 | [adjustment_brow_spacing](classes/HeadRig2D.md#adjustment_brow_spacing) | [HeadRig2D](classes/HeadRig2D.md) | Moves both eyebrows outward. |
+| [adjustment_ear_height](classes/HeadRig2D.md#adjustment_ear_height) | [HeadRig2D](classes/HeadRig2D.md) | Moves the ears vertically; positive is down. |
+| [adjustment_ear_spacing](classes/HeadRig2D.md#adjustment_ear_spacing) | [HeadRig2D](classes/HeadRig2D.md) | Moves both ears outward (negative: together). |
 | [adjustment_eye_height](classes/HeadRig2D.md#adjustment_eye_height) | [HeadRig2D](classes/HeadRig2D.md) | Moves the eyes vertically; positive is down. |
 | [adjustment_eye_spacing](classes/HeadRig2D.md#adjustment_eye_spacing) | [HeadRig2D](classes/HeadRig2D.md) | Moves both eyes outward (negative: together). |
 | [adjustment_mouth_height](classes/HeadRig2D.md#adjustment_mouth_height) | [HeadRig2D](classes/HeadRig2D.md) | Moves the mouth vertically; positive is down. |

@@ -44,7 +44,7 @@
 | [_ready](classes/HeadRig2D.md#_ready) | [HeadRig2D](classes/HeadRig2D.md) | Starts the shown X/Y at the saved target, so a saved side view appears without easing in. |
 | [_release](classes/HeadNoseSwitcher.md#_release) | [HeadNoseSwitcher](classes/HeadNoseSwitcher.md) | Private. Restores a node and forgets it. Handles freed nodes. |
 | [reset](classes/HeadRig2D.md#reset) | [HeadRig2D](classes/HeadRig2D.md) | Puts posed nodes back at rest and restores nose visibility and textures. |
-| [_reset_layout](classes/HeadRigInspector.md#_reset_layout) | [HeadRigInspector](classes/HeadRigInspector.md) | Returns all six adjustments to 0 in one undo step. |
+| [_reset_layout](classes/HeadRigInspector.md#_reset_layout) | [HeadRigInspector](classes/HeadRigInspector.md) | Returns all eight adjustments to 0 in one undo step. |
 | [resolve_orientation](classes/HeadPerspectiveController.md#resolve_orientation) | [HeadPerspectiveController](classes/HeadPerspectiveController.md) | Picks the orientation. A side is entered at /x/ >= enter and kept while /x/ >= exit. |
 | [restore](classes/HeadNoseSwitcher.md#restore) | [HeadNoseSwitcher](classes/HeadNoseSwitcher.md) | Puts visibility and textures back. |
 | [_restore_texture](classes/HeadNoseSwitcher.md#_restore_texture) | [HeadNoseSwitcher](classes/HeadNoseSwitcher.md) | Private. Returns a replaced texture. |

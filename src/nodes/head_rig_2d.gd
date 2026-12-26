@@ -40,6 +40,20 @@ signal orientation_changed(orientation: HeadPerspectiveController.FaceOrientatio
 		perspective_y = value
 		perspective_changed.emit()
 @export_subgroup('Adjustment', 'adjustment_')
+## Pixels each ear moves outward. Negative brings the ears together.
+@export_range(-150.0, 150.0, 1.0) var adjustment_ear_spacing: float = 0.0:
+	set(value):
+		if adjustment_ear_spacing == value:
+			return
+		adjustment_ear_spacing = value
+		layout_changed.emit()
+## Vertical ear shift in pixels. Positive is down.
+@export_range(-150.0, 150.0, 1.0) var adjustment_ear_height: float = 0.0:
+	set(value):
+		if adjustment_ear_height == value:
+			return
+		adjustment_ear_height = value
+		layout_changed.emit()
 ## Pixels each eye moves outward. Negative brings the eyes together.
 @export_range(-150.0, 150.0, 1.0) var adjustment_eye_spacing: float = 0.0:
 	set(value):
@@ -233,6 +247,10 @@ func _adjustment(id: StringName) -> Vector2:
 			return Vector2(-adjustment_brow_spacing, adjustment_brow_height)
 		&'right_eyebrow':
 			return Vector2(adjustment_brow_spacing, adjustment_brow_height)
+		&'left_ear':
+			return Vector2(-adjustment_ear_spacing, adjustment_ear_height)
+		&'right_ear':
+			return Vector2(adjustment_ear_spacing, adjustment_ear_height)
 		&'nose':
 			return Vector2(0.0, adjustment_nose_height)
 		&'mouth':

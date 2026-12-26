@@ -7,7 +7,7 @@
 - **Purpose:** The node you add to a character. It holds the parts, the perspective target, layout adjustments and nose setup, and poses the child nodes every frame.
 - **Depends on:** HeadPart, HeadPerspectiveController, HeadNoseSwitcher, HeadNoseConfig
 
-**Members:** [layout_changed](#layout_changed), [perspective_changed](#perspective_changed), [orientation_changed](#orientation_changed), [parts](#parts), [preview](#preview), [controller_speed](#controller_speed), [perspective_x](#perspective_x), [perspective_y](#perspective_y), [adjustment_eye_spacing](#adjustment_eye_spacing), [adjustment_eye_height](#adjustment_eye_height), [adjustment_brow_spacing](#adjustment_brow_spacing), [adjustment_brow_height](#adjustment_brow_height), [adjustment_nose_height](#adjustment_nose_height), [adjustment_mouth_height](#adjustment_mouth_height), [orientation_enter_threshold](#orientation_enter_threshold), [orientation_exit_threshold](#orientation_exit_threshold), [nose_config](#nose_config), [_perspective](#_perspective), [_rest](#_rest), [_nose](#_nose), [_orientation](#_orientation), [get_orientation](#get_orientation), [get_current_perspective](#get_current_perspective), [apply](#apply), [reset](#reset), [_ready](#_ready), [_notification](#_notification), [_process](#_process), [_get_configuration_warnings](#_get_configuration_warnings), [_update_orientation](#_update_orientation), [_compose](#_compose), [_node](#_node), [_adjustment](#_adjustment)
+**Members:** [layout_changed](#layout_changed), [perspective_changed](#perspective_changed), [orientation_changed](#orientation_changed), [parts](#parts), [preview](#preview), [controller_speed](#controller_speed), [perspective_x](#perspective_x), [perspective_y](#perspective_y), [adjustment_ear_spacing](#adjustment_ear_spacing), [adjustment_ear_height](#adjustment_ear_height), [adjustment_eye_spacing](#adjustment_eye_spacing), [adjustment_eye_height](#adjustment_eye_height), [adjustment_brow_spacing](#adjustment_brow_spacing), [adjustment_brow_height](#adjustment_brow_height), [adjustment_nose_height](#adjustment_nose_height), [adjustment_mouth_height](#adjustment_mouth_height), [orientation_enter_threshold](#orientation_enter_threshold), [orientation_exit_threshold](#orientation_exit_threshold), [nose_config](#nose_config), [_perspective](#_perspective), [_rest](#_rest), [_nose](#_nose), [_orientation](#_orientation), [get_orientation](#get_orientation), [get_current_perspective](#get_current_perspective), [apply](#apply), [reset](#reset), [_ready](#_ready), [_notification](#_notification), [_process](#_process), [_get_configuration_warnings](#_get_configuration_warnings), [_update_orientation](#_update_orientation), [_compose](#_compose), [_node](#_node), [_adjustment](#_adjustment)
 
 ## layout_changed
 
@@ -140,6 +140,42 @@ Target vertical view: -1 down, 0 front, 1 up.
 
 ```gdscript
 rig.perspective_y = 0.5
+```
+
+## adjustment_ear_spacing
+
+```gdscript
+@export_range(-150.0, 150.0, 1.0) var adjustment_ear_spacing: float = 0.0
+```
+
+Moves both ears outward (negative: together).
+
+- **Kind:** property
+- **Type:** `float`
+- **Default:** `0.0`
+- **Related:** layout_changed, _adjustment()
+- **Notes:** Pixels, added on top of the perspective pose. Emits `layout_changed` when the value changes.
+
+```gdscript
+rig.adjustment_ear_spacing = 6.0
+```
+
+## adjustment_ear_height
+
+```gdscript
+@export_range(-150.0, 150.0, 1.0) var adjustment_ear_height: float = 0.0
+```
+
+Moves the ears vertically; positive is down.
+
+- **Kind:** property
+- **Type:** `float`
+- **Default:** `0.0`
+- **Related:** layout_changed, _adjustment()
+- **Notes:** Pixels, added on top of the perspective pose. Emits `layout_changed` when the value changes.
+
+```gdscript
+rig.adjustment_ear_height = 3.0
 ```
 
 ## adjustment_eye_spacing
@@ -557,7 +593,7 @@ Private. Layout shift for a part id.
 - **Kind:** method (private)
 - **Parameters:** `id` (`StringName`): part id
 - **Returns:** `Vector2`
-- **Notes:** Only the seven scaffold ids have adjustments.
+- **Notes:** Among the scaffold ids, all but `head` have adjustments.
 
 ```gdscript
 # internal

@@ -4,7 +4,7 @@
 
 - **Source:** `src/components/head_rig_scaffolder.gd`
 - **Extends:** `RefCounted`
-- **Purpose:** Creates the standard seven-part hierarchy and starting poses.
+- **Purpose:** Creates the standard nine-part hierarchy and starting poses.
 - **Depends on:** HeadRig2D, HeadPart, HeadPerspectiveWeight
 
 **Members:** [SCAFFOLD](#scaffold), [construct](#construct), [_find_part](#_find_part), [_build_path](#_build_path), [_move_under](#_move_under), [_dress](#_dress)
@@ -19,7 +19,7 @@ Rows of [id, path, position, shift at X edge, shift at Y edge].
 
 - **Kind:** constant
 - **Type:** `Array`
-- **Default:** `7 rows`
+- **Default:** `9 rows`
 
 ```gdscript
 for row in HeadRigScaffolder.SCAFFOLD: print(row[0])

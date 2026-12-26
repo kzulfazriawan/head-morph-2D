@@ -46,6 +46,13 @@ func pose(rig: HeadRig2D, x: float, y: float = 0.0) -> void:
 	rig._process(0.016)
 
 
+func part_of(rig: HeadRig2D, id: StringName) -> HeadPart:
+	for part: HeadPart in rig.parts:
+		if part.id == id:
+			return part
+	return null
+
+
 func texture(size: int) -> Texture2D:
 	return ImageTexture.create_from_image(Image.create_empty(size, size, false, Image.FORMAT_RGBA8))
 
@@ -88,10 +95,14 @@ func shown(rig: HeadRig2D) -> String:
 
 func test_scaffold_every_part_resolves() -> void:
 	var rig := make_rig()
-	check(rig.parts.size() == 7, "seven parts")
+	check(rig.parts.size() == 9, "nine parts")
+	var ids := {}
+	for row: Array in HeadRigScaffolder.SCAFFOLD:
+		ids[row[0]] = true
+	check(ids.size() == HeadRigScaffolder.SCAFFOLD.size(), "every scaffold id is unique")
 	for part: HeadPart in rig.parts:
 		check(rig.get_node_or_null(part.node_path) is Node2D, "%s resolves" % part.id)
-	near(rig.get_node("Eyes/LeftEye").position, Vector2(-60, -30), "left eye position")
+	near(rig.get_node("Eyes/LeftEye").position, Vector2(-25, 0), "left eye position")
 
 
 func test_scaffold_again_keeps_user_work() -> void:
@@ -104,9 +115,31 @@ func test_scaffold_again_keeps_user_work() -> void:
 	var count := rig.find_children("*", "", true, false).size()
 	HeadRigScaffolder.construct(rig, rig)
 	near(rig.parts[0].offset_left.position, Vector2(-99, 3), "tuned pose kept")
-	check(rig.parts.size() == 8, "custom part kept")
+	check(rig.parts.size() == 10, "custom part kept")
 	near(rig.get_node("Nose").position, Vector2(1, 2), "node not moved")
 	check(rig.find_children("*", "", true, false).size() == count, "no new nodes")
+
+
+func test_ears_added_to_a_rig_without_them() -> void:
+	var rig := make_rig()
+	rig.parts = rig.parts.filter(func(p: HeadPart) -> bool: return not String(p.id).ends_with("_ear"))
+	rig.get_node("Ear").free()
+	part_of(rig, &"left_eyebrow").offset_left.position = Vector2(-77, 0)
+	HeadRigScaffolder.construct(rig, rig)
+	check(rig.parts.size() == 9, "ears added")
+	check(rig.get_node_or_null("Ear/LeftEar/Visual") is Sprite2D, "left ear sprite")
+	check(rig.get_node_or_null("Ear/RightEar/Visual") is Sprite2D, "right ear sprite")
+	near(part_of(rig, &"left_eyebrow").offset_left.position, Vector2(-77, 0), "brow pose kept")
+
+
+func test_ear_adjustments() -> void:
+	var rig := make_rig()
+	rig.adjustment_ear_spacing = 6.0
+	rig.adjustment_ear_height = 3.0
+	pose(rig, 0.0)
+	near(rig.get_node("Ear/LeftEar").position, Vector2(-35, 8), "left ear")
+	near(rig.get_node("Ear/RightEar").position, Vector2(35, 8), "right ear")
+	near(rig.get_node("Eyebrows/LeftEyebrow").position, Vector2(-25, -18), "brow unaffected")
 
 
 # --- perspective ------------------------------------------------------------
@@ -146,12 +179,12 @@ func test_rotation_scale_and_adjustments_combine() -> void:
 	nose.rotation = 0.2
 	nose.scale = Vector2(2, 2)
 	rig.rotation = 0.5
-	var part: HeadPart = rig.parts[5]
+	var part: HeadPart = part_of(rig, &"nose")
 	part.offset_right.rotation_degrees = 10.0
 	part.offset_right.scale = Vector2(0.5, 1.0)
 	rig.adjustment_nose_height = 8.0
 	pose(rig, 1.0, 1.0)
-	near(nose.position, Vector2(46, 22 - 26 + 8), "position")
+	near(nose.position, Vector2(15, 22 - 8 + 8), "position")
 	check(is_equal_approx(nose.rotation, 0.2 + deg_to_rad(10.0)), "rotation")
 	near(nose.scale, Vector2(1, 2), "scale")
 	check(is_equal_approx(rig.rotation, 0.5), "rig roll untouched")
@@ -187,7 +220,7 @@ func test_save_notifications() -> void:
 	rig.notification(Node.NOTIFICATION_EDITOR_PRE_SAVE)
 	near(rig.get_node("Nose").position, Vector2(0, 22), "rest while saving")
 	rig.notification(Node.NOTIFICATION_EDITOR_POST_SAVE)
-	near(rig.get_node("Nose").position, Vector2(46, 22), "pose back after saving")
+	near(rig.get_node("Nose").position, Vector2(15, 22), "pose back after saving")
 
 
 func test_preview_off() -> void:
@@ -197,7 +230,7 @@ func test_preview_off() -> void:
 	near(rig.get_node("Nose").position, Vector2(0, 22), "rest")
 	rig.preview = true
 	rig._process(0.016)
-	near(rig.get_node("Nose").position, Vector2(46, 22), "not doubled")
+	near(rig.get_node("Nose").position, Vector2(15, 22), "not doubled")
 
 
 # --- orientation ------------------------------------------------------------
@@ -365,7 +398,7 @@ func test_nose_follows_rig() -> void:
 	node_config(rig)
 	rig.adjustment_nose_height = 10.0
 	pose(rig, 1.0, 1.0)
-	near(rig.get_node("Nose/Right").global_position, Vector2(46, 22 - 26 + 10), "variant follows")
+	near(rig.get_node("Nose/Right").global_position, Vector2(15, 22 - 8 + 10), "variant follows")
 	var outside := Sprite2D.new()
 	outside.name = "Stray"
 	rig.add_child(outside)
@@ -412,6 +445,6 @@ func test_version_1_0_scene_loads_and_repairs() -> void:
 	HeadRigScaffolder.construct(rig, rig)
 	check(rig._get_configuration_warnings().is_empty(), "repaired: %s" % rig._get_configuration_warnings())
 	check(rig.get_node_or_null("LeftEye") == null, "stray node moved")
-	near(rig.get_node("Eyes/LeftEye").position, Vector2(-60, -30), "given its position")
+	near(rig.get_node("Eyes/LeftEye").position, Vector2(-25, 0), "given its position")
 	check(rig.get_node("Eyes/LeftEye").owner == rig, "owner set, so it saves")
-	check(rig.parts[5].offset_right.position.x == 61.0, "tuned pose kept")
+	check(part_of(rig, &"nose").offset_right.position.x == 61.0, "tuned pose kept")

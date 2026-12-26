@@ -6,7 +6,7 @@
 |---|---|
 | Perspective X/Y posing with smoothing | [HeadRig2D](api/classes/HeadRig2D.md) |
 | Per-part left, right, up and down poses | [HeadPart](api/classes/HeadPart.md) |
-| Layout sliders (eye, brow, nose, mouth) | Face Builder panel |
+| Layout sliders (eye, brow, ear, nose, mouth) | Face Builder panel |
 | Nose Middle / Left / Right with automatic switching | [HeadNoseConfig](api/classes/HeadNoseConfig.md) |
 | One-click hierarchy | [HeadRigScaffolder](api/classes/HeadRigScaffolder.md) |
 

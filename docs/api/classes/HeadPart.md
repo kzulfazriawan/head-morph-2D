@@ -4,7 +4,7 @@
 
 - **Source:** `src/components/head_part.gd`
 - **Extends:** `Resource`
-- **Purpose:** One posable part (head, eye, eyebrow, nose, mouth, or your own).
+- **Purpose:** One posable part (head, eye, eyebrow, ear, nose, mouth, or your own).
 - **Depends on:** HeadPerspectiveWeight
 
 **Members:** [id](#id), [node_path](#node_path), [offset_left](#offset_left), [offset_right](#offset_right), [offset_up](#offset_up), [offset_down](#offset_down)

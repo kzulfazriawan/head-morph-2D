@@ -35,7 +35,7 @@ Rows of [property, label, min, max, step].
 
 - **Kind:** constant
 - **Type:** `Array`
-- **Default:** `6 rows`
+- **Default:** `8 rows`
 
 ```gdscript
 for row in LAYOUT_SLIDERS: print(row[0])
@@ -272,7 +272,7 @@ Undoable property change.
 func _reset_layout(rig: HeadRig2D) -> void
 ```
 
-Returns all six adjustments to 0 in one undo step.
+Returns all eight adjustments to 0 in one undo step.
 
 - **Kind:** method (private)
 - **Parameters:** `rig` (`HeadRig2D`): rig

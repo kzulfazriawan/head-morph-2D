@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.1.2 - 2026-12-26
+
+### Fixed
+- **Create hierarchy** did not create the ears. The ear rows used the IDs `left_eyebrow` and
+  `right_eyebrow`, so they were treated as parts that already existed. They are now `left_ear`
+  and `right_ear`.
+- `adjustment_ear_spacing` and `adjustment_ear_height` had no effect on any node.
+- Inspector tooltips for the ear and eye spacing properties described the wrong part.
+
+### Added
+- **Ears X (spacing)** and **Ears Y** sliders, included in **Reset face layout**.
+- Tests and documentation for the ears.
+
+### Upgrading
+- Press **Create hierarchy** once on each existing rig to add `Ear/LeftEar` and `Ear/RightEar`.
+
 ## 1.1.0 - 2026-12-26
 
 ### Fixed

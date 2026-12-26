@@ -1,7 +1,7 @@
 @tool
 extends RefCounted
 class_name HeadRigScaffolder
-## Creates the seven parts and gives them starting poses.
+## Creates the nine parts and gives them starting poses.
 
 ## id, path, position, shift at X edge, shift at Y edge
 const SCAFFOLD: Array = [
@@ -10,6 +10,8 @@ const SCAFFOLD: Array = [
 	[&'right_eye', 'Eyes/RightEye', Vector2(25, 0), 15, 10],
 	[&'left_eyebrow', 'Eyebrows/LeftEyebrow', Vector2(-25, -18), 15, 10],
 	[&'right_eyebrow', 'Eyebrows/RightEyebrow', Vector2(25, -18), 15, 10],
+	[&'left_ear', 'Ear/LeftEar', Vector2(-49, 5), 10, 5],
+	[&'right_ear', 'Ear/RightEar', Vector2(49, 5), 10, 5],
 	[&'nose', 'Nose', Vector2(0, 22), 15, 8],
 	[&'mouth', 'Mouth', Vector2(0, 47), 12, 8],
 ]
